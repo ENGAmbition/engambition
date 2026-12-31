@@ -1,0 +1,83 @@
+@import "tailwindcss";
+
+/* Bold Arial, made as wide as Anybody so text wraps the same before and after the font arrives. */
+@font-face {
+  font-family: "Anybody Stand-in";
+  src: local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold");
+  font-weight: 400 900;
+  size-adjust: 113%;
+}
+
+@theme {
+  --color-*: initial;
+  --color-orange: #ff5a1f;
+  --color-black: #12100f;
+  --color-steel: #2b2725;
+  --color-white: #ffffff;
+
+  /* Phones are everything narrower than this. PHONE_QUERY in the scene matches it. */
+  --breakpoint-*: initial;
+  --breakpoint-desk: 821px;
+
+  --font-sans: var(--font-anybody), "Anybody Stand-in", Arial, sans-serif;
+
+  --text-lead: clamp(22px, 2.1vw, 32px);
+  --text-lead--line-height: 1.25;
+  --text-lead--font-weight: 700;
+  --text-project: clamp(26px, 3vw, 46px);
+  --text-project--line-height: 1;
+  --text-heading: clamp(34px, 5.4vw, 88px);
+  --text-heading--line-height: 0.95;
+  --text-step: clamp(38px, 6vw, 98px);
+  --text-step--line-height: 0.95;
+  --text-count: clamp(130px, 20vw, 340px);
+  --text-count--line-height: 0.74;
+
+  --spacing-side: max(4vw, 20px);
+}
+
+@layer base {
+  * {
+    min-width: 0;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    color-scheme: light;
+    overflow-x: clip;
+  }
+
+  :focus-visible {
+    outline: 3px solid currentColor;
+    outline-offset: 4px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    * {
+      transition: none !important;
+    }
+  }
+}
+
+/* Makes a line of text as wide as the container it's in. See src/data/lines.ts. */
+@utility fit-line {
+  --fit: 100cqw;
+
+  display: block;
+  width: max-content;
+  white-space: nowrap;
+  font-size: min(var(--fit) / var(--narrow), var(--largest));
+  font-stretch: 80%;
+
+  @variant desk {
+    font-size: min(var(--fit) / var(--wide), var(--largest));
+    font-stretch: 150%;
+  }
+}
