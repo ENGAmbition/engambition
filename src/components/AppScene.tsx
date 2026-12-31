@@ -1,6 +1,8 @@
 "use client";
 
-import { type RefObject, useEffect, useRef } from "react";
+import { type RefObject, useEffect, useRef, useState } from "react";
+import { preload } from "react-dom";
+import { Loader } from "@/components/Loader";
 import { PIPELINE } from "@/data/projects";
 
 type AppSceneProps = {
@@ -10,6 +12,10 @@ type AppSceneProps = {
 
 export function AppScene({ stepsRef, onFail }: AppSceneProps) {
   const stageRef = useRef<HTMLDivElement>(null);
+  const [isReady, setIsReady] = useState(false);
+
+  // Otherwise it only starts loading once the 3D code is here
+  preload(PIPELINE.picture.src, { as: "image" });
 
   useEffect(() => {
     const stage = stageRef.current;
@@ -32,6 +38,7 @@ export function AppScene({ stepsRef, onFail }: AppSceneProps) {
           pictureUrl: PIPELINE.picture.src,
           signal,
         });
+        setIsReady(true);
       } catch (error) {
         if (!signal.aborted) {
           console.warn("The 3D scene couldn't start, so the page is shown without it.", error);
@@ -53,8 +60,10 @@ export function AppScene({ stepsRef, onFail }: AppSceneProps) {
       <div
         ref={stageRef}
         data-stage
-        className="pointer-events-auto sticky top-0 h-[50svh] cursor-grab touch-pan-y bg-orange active:cursor-grabbing desk:h-svh desk:bg-transparent"
-      />
+        className="pointer-events-auto sticky top-0 isolate h-[50svh] cursor-grab touch-pan-y bg-orange active:cursor-grabbing desk:h-svh desk:bg-transparent"
+      >
+        {!isReady && <Loader />}
+      </div>
     </div>
   );
 }

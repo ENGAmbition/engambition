@@ -34,6 +34,25 @@
   --text-count--line-height: 0.74;
 
   --spacing-side: max(4vw, 20px);
+
+  --animate-appear: appear 0.4s 0.2s both;
+  --animate-hover: hover 1.3s ease-in-out infinite alternate;
+
+  @keyframes appear {
+    from {
+      opacity: 0;
+    }
+  }
+
+  @keyframes hover {
+    from {
+      transform: translateY(-5px);
+    }
+
+    to {
+      transform: translateY(7px);
+    }
+  }
 }
 
 @layer base {
@@ -61,6 +80,7 @@
     }
 
     * {
+      animation: none !important;
       transition: none !important;
     }
   }
